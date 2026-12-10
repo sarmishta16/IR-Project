@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<!-- Browser only version of the Phishing "Have I Seen This Before?" engine: the embedding model, index and classifier all run on the visitor's device -->
+<html lang="en">
+<head>
+  <meta charset="utf-8"> <!-- Character encoding -->
+  <meta name="viewport" content="width=device-width, initial-scale=1"> <!-- Responsive on phones -->
+  <title>Have I Seen This Phish Before?</title> <!-- Tab title -->
+  <link rel="stylesheet" href="style.css"> <!-- Page styles -->
+</head>
+<body>
+  <header class="top"> <!-- Title bar -->
+    <div>
+      <h1>Have I Seen This Phish Before?</h1> <!-- App name -->
+      <p class="sub">Paste a suspicious email: is it phishing, what does it look like, which campaign is it? Runs entirely in your browser.</p> <!-- Tagline -->
+    </div>
+    <div class="stats" id="stats">loading…</div> <!-- Index statistics -->
+  </header>
+
+  <div id="loader" class="loader"> <!-- First load progress -->
+    <div id="loader-text">Loading the search index and the embedding model (about 100 MB the first time, cached after that)…</div>
+    <div class="bar"><i id="loader-bar" style="width:3%"></i></div>
+  </div>
+
+  <main class="grid"> <!-- Two column layout -->
+    <section class="card input"> <!-- Left column: the query form -->
+      <h2>Suspicious email</h2>
+      <label>Subject <input id="subject" placeholder="Your account has been suspended"></label> <!-- Subject field -->
+      <label>From <input id="sender" placeholder="Support &lt;service@example.com&gt;"></label> <!-- Sender field -->
+      <label>Body <textarea id="text" rows="12" placeholder="Paste the email here..."></textarea></label> <!-- Body field -->
+      <div class="row buttons">
+        <button id="go" class="primary" disabled>Check email</button> <!-- Run the search -->
+      </div>
+      <div class="row buttons">
+        <button id="ex-variant" class="ghost" disabled>Load a reworded known scam</button> <!-- Should be flagged -->
+        <button id="ex-new" class="ghost">Load an unseen email</button> <!-- Should be legitimate -->
+      </div>
+      <p id="answer-key" class="muted"></p> <!-- Ground truth for the demo examples -->
+      <p class="muted">Index: 12,054 real emails (Phishing Pot phishing 2019 to 2025; Enron and SpamAssassin legitimate mail). Model: all-MiniLM-L6-v2 sentence embeddings, logistic regression plus nearest neighbour vote. <a href="https://github.com/sarmishta16/IR-Project">Code, data and evaluation on GitHub</a>.</p>
+    </section>
+
+    <section class="results"> <!-- Right column: results -->
+      <div id="verdict" class="card verdict hidden"></div> <!-- Label, confidence, family -->
+      <div id="list"></div> <!-- Ranked matches -->
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script> <!-- Client logic -->
+</body>
+</html>

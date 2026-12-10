@@ -1,0 +1,63 @@
+/* Colour and font tokens used across the page */
+:root {
+  --bg: #0f1419;            /* Page background */
+  --panel: #171e26;         /* Card background */
+  --line: #273241;          /* Borders */
+  --text: #e6edf3;          /* Main text */
+  --muted: #8b98a8;         /* Secondary text */
+  --accent: #4da3ff;        /* Buttons and links */
+  --seen: #ff5d5d;          /* SEEN BEFORE colour */
+  --similar: #ffb547;       /* SIMILAR CAMPAIGN colour */
+  --new: #3ccf91;           /* NEW colour */
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; /* System font stack */
+}
+* { box-sizing: border-box; }                                   /* Include padding in widths */
+body { margin: 0; background: var(--bg); color: var(--text); }  /* Base page style */
+.top { display: flex; justify-content: space-between; align-items: center; padding: 18px 28px; border-bottom: 1px solid var(--line); } /* Header layout */
+h1 { margin: 0; font-size: 22px; }                              /* App title */
+h2 { margin: 0 0 12px; font-size: 16px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; } /* Section titles */
+.sub { margin: 4px 0 0; color: var(--muted); font-size: 13px; } /* Tagline */
+.stats { display: flex; gap: 16px; color: var(--muted); font-size: 13px; } /* Stats row */
+.stats b { color: var(--text); }                                /* Highlight numbers */
+.grid { display: grid; grid-template-columns: minmax(320px, 440px) minmax(0, 1fr); gap: 22px; padding: 22px 28px; } /* Two columns */
+@media (max-width: 900px) { .grid { grid-template-columns: 1fr; } } /* Stack on small screens */
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px; margin-bottom: 16px; } /* Card look */
+label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 12px; } /* Field labels */
+input, textarea, select { width: 100%; margin-top: 6px; background: #0c1116; color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 9px 10px; font: inherit; font-size: 14px; } /* Inputs */
+textarea { resize: vertical; line-height: 1.45; }               /* Body box */
+.row { display: flex; gap: 12px; }                              /* Horizontal groups */
+.inline { flex: 1; }                                            /* Equal width controls */
+.buttons { margin-top: 6px; flex-wrap: wrap; }                  /* Button rows */
+button { background: #1f2933; color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 9px 14px; cursor: pointer; font-size: 14px; } /* Buttons */
+button:hover { border-color: var(--accent); }                   /* Hover feedback */
+button.primary { background: var(--accent); border-color: var(--accent); color: #04121f; font-weight: 600; } /* Main action */
+button.ghost { background: transparent; color: var(--muted); font-size: 13px; } /* Demo helpers */
+.muted { color: var(--muted); font-size: 12px; }                /* Small grey text */
+.hidden { display: none !important; }                           /* Toggle visibility, beats the flex rule on .verdict */
+.verdict { display: flex; align-items: center; gap: 16px; border-left: 6px solid var(--muted); } /* Verdict banner */
+.verdict .label { font-size: 22px; font-weight: 700; }          /* Big verdict text */
+.verdict.seen { border-left-color: var(--seen); } .verdict.seen .label { color: var(--seen); }          /* Red */
+.verdict.similar { border-left-color: var(--similar); } .verdict.similar .label { color: var(--similar); } /* Amber */
+.verdict.new { border-left-color: var(--new); } .verdict.new .label { color: var(--new); }              /* Green */
+.pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; border: 1px solid var(--line); margin: 2px 4px 2px 0; color: var(--muted); } /* Tags */
+.pill.phish { color: var(--seen); border-color: var(--seen); }  /* Phish tag */
+.pill.ham { color: var(--new); border-color: var(--new); }      /* Ham tag */
+.result h3 { margin: 0 0 6px; font-size: 15px; }                /* Result title */
+.result .meta { color: var(--muted); font-size: 12px; margin-bottom: 8px; } /* Result metadata */
+.result .body { font-size: 13px; line-height: 1.5; color: #c9d3dd; max-height: 7.5em; overflow: hidden; } /* Snippet */
+.result .body.open { max-height: none; }                        /* Expanded snippet */
+mark { background: rgba(255, 181, 71, .25); color: inherit; border-radius: 3px; padding: 0 2px; } /* Highlighted shared terms */
+.bars { display: grid; grid-template-columns: 90px 1fr 46px; gap: 4px 10px; align-items: center; font-size: 12px; color: var(--muted); margin: 10px 0; } /* Evidence bars */
+.bar { height: 7px; background: #0c1116; border-radius: 4px; overflow: hidden; } /* Bar track */
+.bar > i { display: block; height: 100%; background: var(--accent); } /* Bar fill */
+table { width: 100%; display: block; overflow-x: auto; border-collapse: collapse; font-size: 12px; } /* Comparison table */
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; } /* Cells */
+th { color: var(--muted); font-weight: 600; }                   /* Header cells */
+.cmp td.hit { color: var(--similar); }                          /* Same campaign as the top hybrid hit */
+/* Additions for the browser only version */
+.loader { margin: 18px 28px 0; padding: 14px 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); color: var(--muted); font-size: 14px; } /* First load banner */
+.loader .bar { height: 6px; margin-top: 10px; background: #0c1116; border-radius: 4px; overflow: hidden; } /* Progress track */
+.loader .bar > i { display: block; height: 100%; background: var(--accent); transition: width .3s; } /* Progress fill */
+a { color: var(--accent); } /* Links */
+button:disabled { opacity: .5; cursor: wait; } /* Buttons while loading */
+@media (max-width: 600px) { .top { flex-direction: column; align-items: flex-start; gap: 8px; } .grid { padding: 14px; } } /* Phones */
