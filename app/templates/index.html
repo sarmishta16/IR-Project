@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<!-- Single page UI for the "Have I seen this phish before?" engine -->
+<html lang="en">
+<head>
+  <meta charset="utf-8"> <!-- Character encoding -->
+  <meta name="viewport" content="width=device-width, initial-scale=1"> <!-- Responsive layout on small screens -->
+  <title>Have I Seen This Phish Before?</title> <!-- Browser tab title -->
+  <link rel="stylesheet" href="/static/style.css"> <!-- Page styles -->
+</head>
+<body>
+  <header class="top"> <!-- Title bar -->
+    <div>
+      <h1>Have I Seen This Phish Before?</h1> <!-- App name -->
+      <p class="sub">Paste a suspicious email: is it phishing, what does it look like, which campaign is it?</p> <!-- Tagline -->
+    </div>
+    <div class="stats"> <!-- Index statistics rendered by Jinja on the server -->
+      <span><b>{{ stats.documents }}</b> emails</span> <!-- Document count -->
+      <span><b>{{ stats.vocabulary }}</b> terms</span> <!-- Vocabulary size -->
+      <span>semantic: <b>{{ stats.semantic_backend }}</b></span> <!-- Embedding backend -->
+    </div>
+  </header>
+
+  <main class="grid"> <!-- Two column layout -->
+    <section class="card input"> <!-- Left column: the query form -->
+      <h2>Suspicious email</h2> <!-- Section title -->
+      <label>Subject <input id="subject" placeholder="Your account has been suspended"></label> <!-- Subject field -->
+      <label>From <input id="sender" placeholder="Support &lt;service@example.com&gt;"></label> <!-- Sender field -->
+      <label>Body, or paste the full raw email with headers
+        <textarea id="text" rows="12" placeholder="Paste the email here..."></textarea> <!-- Body field -->
+      </label>
+      <div class="row"> <!-- Controls row -->
+        <label class="inline">Method
+          <select id="method"> <!-- Ranking method picker filled from the server -->
+            {% for m in methods %}<option value="{{ m }}" {% if m == 'semantic' %}selected{% endif %}>{{ m }}</option>{% endfor %}
+          </select>
+        </label>
+        <label class="inline">Top k <input id="k" type="number" value="5" min="1" max="50"></label> <!-- Result count -->
+      </div>
+      <div class="row buttons"> <!-- Action buttons -->
+        <button id="go" class="primary">Check email</button> <!-- Run the search -->
+        <button id="compare">Compare all methods</button> <!-- Run every method -->
+      </div>
+      <div class="row buttons"> <!-- Demo helpers -->
+        <button id="ex-variant" class="ghost">Load a reworded known scam</button> <!-- Should be flagged -->
+        <button id="ex-new" class="ghost">Load an unseen email</button> <!-- Should be NEW -->
+      </div>
+      <p id="answer-key" class="muted"></p> <!-- Shows which doc the demo variant came from -->
+    </section>
+
+    <section class="results"> <!-- Right column: results -->
+      <div id="verdict" class="card verdict hidden"></div> <!-- Verdict banner -->
+      <div id="parsed" class="card hidden"></div> <!-- Parsed indicators -->
+      <div id="list"></div> <!-- Ranked results or comparison table -->
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script> <!-- Client side logic -->
+</body>
+</html>

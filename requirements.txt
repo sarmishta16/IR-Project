@@ -1,0 +1,19 @@
+# Core engine, data pipeline and evaluation
+numpy>=1.26
+scikit-learn>=1.3
+pandas>=2.0
+matplotlib>=3.7
+# Sentence embeddings: all-MiniLM-L6-v2 bundled in models/ and run with onnxruntime (no download, no PyTorch)
+onnxruntime>=1.17
+tokenizers>=0.15
+# Web app
+fastapi>=0.110
+uvicorn>=0.29
+jinja2>=3.1
+# Notebook and tests
+jupyter
+nbformat
+pytest
+# Optional: faster vector search, or the PyTorch sentence-transformers backend instead of ONNX
+# faiss-cpu
+# sentence-transformers

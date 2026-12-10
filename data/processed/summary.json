@@ -1,0 +1,54 @@
+{
+  "sources": {
+    "phishing_pot": 6027,
+    "enron_spam_data": 4031,
+    "spamassassin": 1996
+  },
+  "labels": {
+    "phish": 6027,
+    "ham": 6027
+  },
+  "splits": {
+    "train": {
+      "phish": 4300,
+      "ham": 4219
+    },
+    "val": {
+      "phish": 387,
+      "ham": 603
+    },
+    "test": {
+      "phish": 1340,
+      "ham": 1205
+    }
+  },
+  "families": {
+    "total": 1819,
+    "singletons": 1330,
+    "multi_member": 489,
+    "largest": [
+      [
+        "fam00000",
+        300
+      ],
+      [
+        "fam00001",
+        300
+      ],
+      [
+        "fam00002",
+        300
+      ],
+      [
+        "fam00003",
+        300
+      ],
+      [
+        "fam00004",
+        300
+      ]
+    ]
+  },
+  "test_queries_with_family_in_train": 1086,
+  "seconds": 183.4
+}

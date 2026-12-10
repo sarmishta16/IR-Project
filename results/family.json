@@ -1,0 +1,6 @@
+{
+  "n_queries": 500,
+  "ours: embedding top 5": 0.2512,
+  "baseline: same sender domain": 0.3256,
+  "predicted family accuracy (ours)": 0.342
+}

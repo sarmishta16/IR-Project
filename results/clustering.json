@@ -1,0 +1,8 @@
+{
+  "ARI": 0.0909,
+  "NMI": 0.6427,
+  "homogeneity": 0.7083,
+  "completeness": 0.5883,
+  "emails": 3044,
+  "families": 309
+}

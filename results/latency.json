@@ -1,0 +1,9 @@
+{
+  "semantic": 47.1,
+  "bm25": 11.2,
+  "tfidf": 13.4,
+  "minhash": 294.4,
+  "indicators": 0.1,
+  "hybrid": 297.2,
+  "full answer (check)": 55.7
+}

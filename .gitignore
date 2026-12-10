@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+data/index.pkl
+data/engine_train.pkl
+data/baselines.pkl
+data/raw/
+.sync.tar.gz
+.new_build.zip

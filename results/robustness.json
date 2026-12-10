@@ -1,0 +1,42 @@
+{
+  "n": 500,
+  "mean_5gram_overlap_original_vs_variant": 0.6336,
+  "table": {
+    "original test phishing": {
+      "full system": 0.948,
+      "TF-IDF + NB": 0.894,
+      "keyword + blocklist filter": 0.814,
+      "exact phrase signature filter": 0.974,
+      "family still matched": 0.3506
+    },
+    "reworded + brand swap + new sender/link": {
+      "full system": 0.932,
+      "TF-IDF + NB": 0.862,
+      "keyword + blocklist filter": 0.0,
+      "exact phrase signature filter": 0.942,
+      "family still matched": 0.3481
+    }
+  },
+  "examples": [
+    [
+      "100 Balls. $5 No Deposit Required !",
+      "592 Balls. $4 No Funding Needed !"
+    ],
+    [
+      "Unbelievable 200 FREE SPINS Welcome Bonus!",
+      "Unbelievable 926 Complimentary Turns Welcome Reward!"
+    ],
+    [
+      "\ud83c\udf89 Activate Your 3 Months FREE IPTV Access Now",
+      "\ud83c\udf89 Activate Your 4 Months Gratis IPTV Entry Now"
+    ],
+    [
+      "Stay cool with upgraded windows from Renewal by Andersen",
+      "Stay cool with upgraded windows from Renewal by Andersen"
+    ],
+    [
+      "GOAL! You just scored 200 Free Spins \u26bd\ud83c\udf81",
+      "GOAL! You just scored 800 Gratis Spins \u26bd\ud83c\udf81"
+    ]
+  ]
+}
